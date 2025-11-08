@@ -1,0 +1,24 @@
+
+_id_6A1E()
+{
+    var_0 = undefined;
+    var_1 = 400;
+
+    if ( scripts\engine\_utility::_id_0F78() )
+        var_1 = 1024;
+    else if ( isdefined( self._id_7656 ) )
+        var_1 = 4096;
+
+    if ( isdefined( self._id_02ED ) && distancesquared( self.origin, self._id_02ED.origin ) < var_1 )
+        var_0 = self._id_02ED;
+    else if ( isdefined( self._id_0347 ) && distancesquared( self.origin, self._id_0347.origin ) < var_1 )
+        var_0 = self._id_0347;
+
+    if ( isdefined( self._id_7656 ) && !scripts\engine\_utility::_id_0F78() )
+    {
+        if ( isdefined( var_0 ) && _func_043E( self.angles[1] - var_0.angles[1] ) > 30 )
+            return undefined;
+    }
+
+    return var_0;
+}

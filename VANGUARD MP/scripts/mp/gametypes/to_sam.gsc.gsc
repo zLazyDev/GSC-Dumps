@@ -1,0 +1,150 @@
+
+_id_028F()
+{
+    _id_997B();
+    scripts\mp\_globallogic::init();
+    scripts\mp\_globallogic::_id_D854();
+
+    if ( isusingmatchrulesdata() )
+        scripts\mp\utility\_game::_id_D4E0();
+
+    _id_997C();
+    level._id_E6A1 = 0;
+    level._id_ABAD = ::_id_ABAD;
+}
+
+_id_997A()
+{
+    _id_997B();
+    _id_997C();
+    level._id_E6A1 = 1;
+    _id_ABAD( 1 );
+}
+
+_id_997B()
+{
+    level._id_ED22 = "to_sam";
+    level._id_41D2 = "to_sam";
+    _func_01E8( "ui_tac_ops_submode", level._id_41D2 );
+}
+
+_id_997C()
+{
+    if ( isusingmatchrulesdata() )
+    {
+        level._id_81E5 = ::_id_81E5;
+        [[ level._id_81E5 ]]();
+        level thread scripts\mp\utility\_game::_id_C2EB();
+    }
+    else
+    {
+        scripts\mp\utility\_game::_id_C2AA( "to_sam", 0, 0, 9 );
+        scripts\mp\utility\_game::_id_C2C1( "to_sam", 10 );
+        scripts\mp\utility\_game::_id_C2AD( "to_sam", 65 );
+        scripts\mp\utility\_game::_id_C2A9( "to_sam", 1 );
+        scripts\mp\utility\_game::_id_C2D0( "to_sam", 1 );
+        scripts\mp\utility\_game::_id_C27E( "to_sam", 0 );
+        scripts\mp\utility\_game::_id_C25D( "to_sam", 0 );
+        scripts\mp\utility\_game::_id_C250( "to_sam", 0 );
+        level._id_9BEB = 0;
+    }
+
+    _id_FC7D();
+    level._id_EF65 = 1;
+    level._id_AB3F = ::_id_AB3F;
+    level._id_9FE8 = ::_id_ABA4;
+    level._id_ABC0 = scripts\mp\_gamelogic::_id_4580;
+}
+
+_id_81E5()
+{
+    scripts\mp\utility\_game::_id_D4E0();
+    _func_01D6( "#x324540f3766c4221f", 5 );
+    _func_01D6( "#x3ef5becebc4ed8a5b", 10 );
+    _func_01D6( "#x3ea832f361e5f0f9e", _func_00AD( "confData", "pointsPerConfirm" ) );
+    _func_01D6( "#x3ee3025e722ce448c", _func_00AD( "confData", "pointsPerDeny" ) );
+    _func_01D6( "#x3e1cf872f62a500", 0 );
+    scripts\mp\utility\_game::_id_C25D( "conf", 0 );
+    _func_01D6( "#x3d628ca1e61295f94", 0 );
+}
+
+_id_ABAD( var_0 )
+{
+    level._id_5856 = 0;
+    _func_01D7( 0 );
+    _id_0A8F::_id_D633( "timelimit", 6 );
+    var_1[0] = "dd";
+    var_1[1] = "dd_bombzone";
+    var_1[2] = "blocker";
+    var_1[3] = "grind";
+    var_1[4] = "dom";
+    var_1[5] = "conf";
+    scripts\mp\_gameobjects::_id_028F( var_1 );
+
+    if ( !istrue( var_0 ) )
+    {
+        scripts\mp\gametypes\tac_ops.gsc::_id_3AE4();
+        _id_0EFE();
+    }
+}
+
+_id_8294()
+{
+    var_0 = level._id_ED1E;
+    scripts\mp\_spawnlogic::_id_1136( "allies", "mp_tosam_spawn_allies", 1 );
+    scripts\mp\_spawnlogic::_id_1136( "axis", "mp_tosam_spawn_axis", 1 );
+    var_0._id_F2AF = [];
+    var_0._id_F2AF["allies"] = scripts\mp\_spawnlogic::_id_6D4E( "mp_tosam_spawn_allies" );
+    var_0._id_F2AF["axis"] = scripts\mp\_spawnlogic::_id_6D4E( "mp_tosam_spawn_axis" );
+
+    if ( var_0._id_F2AF["allies"].size <= 0 )
+    {
+        scripts\mp\_spawnlogic::_id_1136( "allies", "mp_front_spawn_allies" );
+        var_0._id_F2AF["allies"] = scripts\mp\_spawnlogic::_id_6D4E( "mp_front_spawn_allies" );
+    }
+
+    if ( var_0._id_F2AF["axis"].size <= 0 )
+    {
+        scripts\mp\_spawnlogic::_id_1136( "axis", "mp_front_spawn_axis" );
+        var_0._id_F2AF["axis"] = scripts\mp\_spawnlogic::_id_6D4E( "mp_front_spawn_axis" );
+    }
+}
+
+_id_6D4A()
+{
+    var_0 = level._id_ED1E;
+    var_1 = self.pers["team"];
+    var_2 = _id_081C::_id_5A54( var_0._id_F2AF[var_1] );
+    var_3 = undefined;
+    return var_3;
+}
+
+_id_0EFE()
+{
+    scripts\mp\_spawnlogic::_id_D461( "TDM" );
+    _id_081C::_id_D45F( "to_sam", "allies" );
+    _id_081C::_id_D45F( "to_sam", "axis" );
+    level._id_6D4A = ::_id_6D4A;
+}
+
+_id_FC7D()
+{
+    scripts\mp\gametypes\common.gsc::_id_FC39();
+}
+
+_id_AB3F( var_0, var_1, var_2, var_3, var_4 )
+{
+    scripts\mp\gametypes\common.gsc::_id_AA89( var_0, var_1, var_2, var_3, var_4 );
+}
+
+_id_ABA4()
+{
+    var_0 = 0;
+
+    if ( self.team == "allies" )
+        var_0 = 1;
+    else if ( self.team == "axis" )
+        var_0 = 2;
+
+    self setclientomnvar( "ui_tacops_team", var_0 );
+}

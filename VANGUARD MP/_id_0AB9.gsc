@@ -1,0 +1,62 @@
+
+_id_EFFA()
+{
+    scripts\cp_mp\utility\script_utility::registersharedfunc( "technical", "spawnCallback", ::_id_EFFE );
+    _id_EFFB();
+    _id_0AC1::_id_1022A( "technical", _id_09DB::_id_EFE6 );
+}
+
+_id_EFFC()
+{
+    var_0 = _id_09E4::_id_10276( "technical", 1 );
+    var_0._id_0E01 = _id_09E4::_id_10267;
+}
+
+_id_EFFB()
+{
+    var_0 = _id_09E2::_id_10144( "technical", 1 );
+    var_0._id_5FDC = 90;
+    var_0._id_2093 = 115;
+    var_0._id_919A = 38;
+    var_0._id_C862 = 38;
+    var_0._id_2954 = 20;
+    var_0._id_4B96 = 35;
+    var_0._id_98A0 = ( 0, 0, 37 );
+}
+
+_id_EFFE( var_0, var_1 )
+{
+    var_2 = _id_09DB::_id_EFD9( var_0, var_1 );
+
+    if ( isdefined( var_2 ) && _id_09E4::_id_10272() )
+        var_2._id_AAA9 = ::_id_EFFD;
+
+    return var_2;
+}
+
+_id_EFFD()
+{
+    thread _id_EFFF();
+}
+
+_id_EFFF()
+{
+    var_0 = _id_09E5::_id_6E3F( self );
+    var_1 = spawnstruct();
+    _id_09E5::_id_3D67( var_0, var_1 );
+    var_1._id_C189 = var_0._id_C189;
+    var_1._id_BFC5 = var_0._id_BFC5;
+    var_2 = spawnstruct();
+    var_3 = _id_09E4::_id_10290( "technical", var_1, var_2 );
+
+    if ( isdefined( var_3 ) )
+    {
+        if ( isdefined( var_1._id_C189 ) && istrue( level._id_FEAF ) && level._id_FEAF != 2 )
+        {
+            var_3._id_C189 = var_1._id_C189;
+            var_3._id_029D = int( max( var_3._id_029D, var_1._id_BFC5 ) );
+            var_3._id_0219 = var_3._id_029D;
+            _id_0808::_id_BFC7( var_3 );
+        }
+    }
+}
